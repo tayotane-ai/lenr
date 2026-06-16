@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Lenr — Bootcamp Learning Platform</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📚%3C/text%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.5.0/dist/tabler-icons.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+input,select,textarea,button{font-family:inherit}
+:root{
+--bg:#0B1120;--card:#1A2231;--card2:#232D40;--tx:#F1F5F9;--tx2:#94A3B8;--tx3:#64748B;
+--bd:#2A3447;--bd2:#3E4A60;--n100:#1F2937;--n50:#1A2231;
+--pri:#3B82F6;--pri-h:#2563EB;--pri-s:#1E3A8A;--pri-sb:#1E40AF;--pri-t:#93C5FD;
+--suc:#10B981;--suc-s:#064E3B;--suc-t:#6EE7B7;
+--warn:#F59E0B;--warn-s:#78350F;--warn-t:#FCD34D;--warn-bd:#B45309;--warn-bg:#2A2110;
+--dan:#EF4444;--dan-s:#7F1D1D;--dan-t:#FCA5A5;--dan-bd:#991B1B;
+--pk-s:#831843;--pk-t:#F9A8D4;--am-s:#78350F;--am-t:#FCD34D;--am-str:#F59E0B;
+--gn-s:#064E3B;--gn-t:#6EE7B7;--bl-s:#1E3A8A;--bl-t:#93C5FD;--bl-str:#3B82F6;
+--pu-s:#4C1D95;--pu-t:#C4B5FD;--in-s:#312E81;--in-t:#A5B4FC;--sk-s:#0C4A6E;--sk-t:#7DD3FC;
+--rs-s:#881337;--rs-t:#FDA4AF;--tl-s:#134E4A;--tl-t:#5EEAD4
+}
+.light{
+--bg:#F5F4F8;--card:#fff;--card2:#F8FAFC;--tx:#0F172A;--tx2:#6B7280;--tx3:#9CA3AF;
+--bd:#E5E7EB;--bd2:#D1D5DB;--n100:#F3F4F6;--n50:#F9FAFB;
+--pri:#2563EB;--pri-h:#1D4ED8;--pri-s:#EFF6FF;--pri-sb:#BFDBFE;--pri-t:#1E40AF;
+--suc:#10B981;--suc-s:#D1FAE5;--suc-t:#065F46;
+--warn:#F59E0B;--warn-s:#FEF3C7;--warn-t:#92400E;--warn-bd:#FCD34D;--warn-bg:#FFFBEB;
+--dan:#DC2626;--dan-s:#FEE2E2;--dan-t:#991B1B;--dan-bd:#FECACA;
+--pk-s:#FCE7F3;--pk-t:#9D174D;--am-s:#FEF3C7;--am-t:#92400E;--am-str:#D97706;
+--gn-s:#D1FAE5;--gn-t:#065F46;--bl-s:#DBEAFE;--bl-t:#1E40AF;--bl-str:#2563EB;
+--pu-s:#EDE9FE;--pu-t:#5B21B6;--in-s:#E0E7FF;--in-t:#3730A3;--sk-s:#E0F2FE;--sk-t:#075985;
+--rs-s:#FFE4E6;--rs-t:#BE123C;--tl-s:#CCFBF1;--tl-t:#115E59
+}
+body{background:var(--bg);color:var(--tx)}
+.app{max-width:680px;margin:0 auto;padding:1rem;min-height:100vh}
+.screen{display:none}.screen.on{display:block}
+.card{background:var(--card);border-radius:18px;padding:1.25rem;border:.5px solid var(--bd)}
+.btn{padding:10px 18px;border-radius:10px;border:.5px solid var(--bd);background:var(--card);cursor:pointer;font-size:13px;color:var(--tx);font-weight:500;display:inline-flex;align-items:center;gap:6px;justify-content:center;transition:all .15s}
+.btn:hover{background:var(--card2)}.btn-pri{background:var(--pri);color:#fff;border-color:var(--pri)}.btn-pri:hover{background:var(--pri-h)}
+.btn-suc{background:var(--suc);color:#fff;border-color:var(--suc)}.btn-sm{padding:6px 12px;font-size:12px}.btn-ghost{background:var(--n100);border-color:transparent}
+.input-wrap{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.input-wrap label{font-size:12px;color:var(--tx2);font-weight:500}
+.input-wrap input,.input-wrap textarea{padding:11px 14px;border-radius:10px;border:.5px solid var(--bd);font-size:14px;background:var(--card);color:var(--tx);outline:none;width:100%}
+.input-wrap input:focus,.input-wrap textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:500}
+.pill-bl{background:var(--bl-s);color:var(--bl-t)}.pill-gn{background:var(--gn-s);color:var(--gn-t)}
+.pill-pk{background:var(--pk-s);color:var(--pk-t)}.pill-am{background:var(--am-s);color:var(--am-t)}.pill-pu{background:var(--pu-s);color:var(--pu-t)}
+.tabs{display:flex;gap:0;background:var(--n100);padding:4px;border-radius:12px;margin-bottom:1rem}
+.tab{flex:1;padding:8px;border:none;background:none;cursor:pointer;border-radius:8px;font-size:12px;color:var(--tx2);display:flex;align-items:center;justify-content:center;gap:5px;font-weight:500;transition:all .15s}
+.tab.on{background:var(--card);color:var(--tx);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.avatar{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;flex-shrink:0}
+.task-card{background:var(--card);border:.5px solid var(--bd);border-radius:14px;padding:14px 16px;margin-bottom:8px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .15s}
+.task-card:hover{border-color:var(--pri);background:var(--card2)}
+.task-card.done{background:var(--n50);cursor:default}.task-card.done:hover{border-color:var(--bd);background:var(--n50)}
+.task-card.done .ttitle{text-decoration:line-through;color:var(--tx3)}
+.task-card.pending{border-color:var(--warn-bd);background:var(--warn-bg)}
+.check{width:24px;height:24px;border-radius:8px;border:1.5px solid var(--bd2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;background:var(--card)}
+.check.done{background:var(--suc);border-color:var(--suc);color:#fff}.check.pending{background:var(--warn);border-color:var(--warn);color:#fff}
+.stat-card{background:var(--card);border:.5px solid var(--bd);border-radius:14px;padding:14px}
+.stat-val{font-size:22px;font-weight:500;letter-spacing:-.5px}.stat-lbl{font-size:11px;color:var(--tx2);margin-top:2px;display:flex;align-items:center;gap:4px}
+.xp-bar-bg{height:8px;background:var(--n100);border-radius:99px;overflow:hidden}.xp-bar-fill{height:100%;background:var(--pri);border-radius:99px;transition:width .6s ease}
+.section-hd{font-size:12px;font-weight:500;color:var(--tx2);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.lb-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--card);border:.5px solid var(--bd);margin-bottom:6px}
+.lb-row.me{background:var(--pri-s);border-color:var(--pri)}
+.medal{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--tx2);flex-shrink:0;background:var(--card)}
+.medal.gold{border-color:#F59E0B;color:#FCD34D;background:#78350F}.medal.silver{color:#E5E7EB;background:#374151;border-color:#6B7280}.medal.bronze{color:#FED7AA;background:#7C2D12;border-color:#D97706}
+.light .medal.gold{color:#92400E;background:#FEF3C7}.light .medal.silver{color:#374151;background:#F3F4F6;border-color:#9CA3AF}.light .medal.bronze{color:#7C2D12;background:#FED7AA}
+.celebration{background:linear-gradient(135deg,#78350F,#92400E);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:10px;margin-bottom:1rem;border:.5px solid #B45309}
+.light .celebration{background:linear-gradient(135deg,#FEF3C7,#FED7AA);border-color:#FCD34D}
+.upload-zone{border:1.5px dashed var(--bd2);border-radius:12px;padding:1.5rem;text-align:center;background:var(--n50);cursor:pointer}
+.upload-zone:hover{border-color:var(--pri);background:var(--pri-s)}
+.upload-zone.has-file{border-style:solid;border-color:var(--suc);background:var(--suc-s)}
+.proof-thumb{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border-radius:10px;border:.5px solid var(--bd)}
+.side-link{padding:9px 12px;border-radius:10px;border:none;background:none;cursor:pointer;font-size:13px;color:var(--tx2);text-align:left;display:flex;align-items:center;gap:8px;width:100%;font-family:inherit;transition:background .15s}
+.side-link.on{background:var(--pri-s);color:var(--pri-t);font-weight:500}.side-link:hover:not(.on){background:var(--n50)}
+.switch{position:relative;display:inline-block;width:38px;height:22px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;inset:0;background:var(--bd2);border-radius:99px;transition:.2s}
+.slider::before{content:"";position:absolute;height:16px;width:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+.slider{background:var(--pri)}.switch input:checked+.slider::before{transform:translateX(16px)}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:.5px solid var(--n100);font-size:13px}.kv:last-child{border-bottom:none}.kv .k{color:var(--tx2)}.kv .v{color:var(--tx);font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--bd)}.dot.on{background:var(--pri)}
+.activity-item{display:flex;gap:12px;padding:10px 0;border-bottom:.5px solid var(--n100)}.activity-item:last-child{border-bottom:none}
+.act-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.theme-btn{width:34px;height:34px;border-radius:10px;border:.5px solid var(--bd);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:var(--tx2);font-size:16px;transition:all .15s}
+.theme-btn:hover{background:var(--n50);color:var(--tx)}
+code{background:var(--n100);padding:2px 6px;border-radius:4px;color:var(--tx);font-size:12px}
+.badge-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.badge-card{position:relative;overflow:hidden;border-radius:18px;padding:20px 16px;text-align:center;background:var(--card);border:.5px solid var(--bd);transition:all .3s;cursor:pointer}
+.badge-card.earned{border-color:transparent;background:linear-gradient(160deg,#1C1508 0%,#2D2310 40%,#1C1508 100%);border:.5px solid #5C4A1E}
+.light .badge-card.earned{background:linear-gradient(160deg,#FFFBEB 0%,#FEF3C7 40%,#FFFBEB 100%);border-color:#FCD34D}
+.badge-card.locked{opacity:.4;cursor:default}
+.badge-card.earned:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,158,11,.15)}
+.badge-medal{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center}
+.badge-card.earned .badge-medal{background:radial-gradient(circle at 35% 35%,#FDE68A 0%,#F59E0B 40%,#B45309 80%,#78350F 100%);box-shadow:0 0 0 3px #92400E,0 0 0 5px #78350F,0 4px 20px rgba(245,158,11,.35),inset 0 2px 8px rgba(253,230,138,.4)}
+.badge-card.locked .badge-medal{background:var(--n100);border:2px solid var(--bd)}
+.badge-medal iconify-icon{font-size:30px;color:#422006;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}
+.badge-card.locked .badge-medal iconify-icon{color:var(--tx3);filter:none}
+.badge-medal::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px solid rgba(253,230,138,.25);pointer-events:none}
+.badge-card.locked .badge-medal::after{border-color:transparent}
+.badge-wings{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:100px;height:40px;pointer-events:none;opacity:0}
+.badge-card.earned .badge-wings{opacity:1}
+.wing{position:absolute;top:12px;width:22px;height:4px;border-radius:2px}
+.wing.l1{left:0;background:linear-gradient(90deg,transparent,#B45309);transform:rotate(-8deg)}
+.wing.l2{left:4px;top:20px;background:linear-gradient(90deg,transparent,#D97706);transform:rotate(-4deg)}
+.wing.l3{left:6px;top:28px;background:linear-gradient(90deg,transparent,#F59E0B)}
+.wing.r1{right:0;background:linear-gradient(-90deg,transparent,#B45309);transform:rotate(8deg)}
+.wing.r2{right:4px;top:20px;background:linear-gradient(-90deg,transparent,#D97706);transform:rotate(4deg)}
+.wing.r3{right:6px;top:28px;background:linear-gradient(-90deg,transparent,#F59E0B)}
+.badge-ribbon{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);display:flex;gap:3px}
+.badge-ribbon span{width:8px;height:14px;border-radius:2px 2px 0 0}
+.badge-card.earned .badge-ribbon span{background:#DC2626}.badge-card.locked .badge-ribbon span{background:transparent}
+.badge-name{font-size:14px;font-weight:500;margin-bottom:2px}
+.badge-card.earned .badge-name{color:#FDE68A}.light .badge-card.earned .badge-name{color:#92400E}
+.badge-card.locked .badge-name{color:var(--tx3)}
+.badge-req{font-size:11px;color:var(--tx3)}.badge-card.earned .badge-req{color:#D97706}
+.badge-earned-tag{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:11px;font-weight:500;color:var(--suc-t);background:var(--suc-s);padding:3px 10px;border-radius:99px}
+.celeb-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.85);backdrop-filter:blur(8px)}
+.celeb-overlay.show{display:flex}
+.celeb-inner{position:relative;text-align:center;max-width:340px;padding:2.5rem 2rem;z-index:10;animation:celebPop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes celebPop{0%{opacity:0;transform:scale(.5)}100%{opacity:1;transform:scale(1)}}
+.celeb-medal{width:120px;height:120px;margin:0 auto 20px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 35%,#FDE68A 0%,#F59E0B 35%,#B45309 75%,#78350F 100%);box-shadow:0 0 0 4px #92400E,0 0 0 7px #78350F,0 0 60px rgba(245,158,11,.4),inset 0 4px 16px rgba(253,230,138,.5);animation:celebGlow 2s ease-in-out infinite alternate}
+@keyframes celebGlow{0%{box-shadow:0 0 0 4px #92400E,0 0 0 7px #78350F,0 0 40px rgba(245,158,11,.3),inset 0 4px 16px rgba(253,230,138,.5)}100%{box-shadow:0 0 0 4px #92400E,0 0 0 7px #78350F,0 0 80px rgba(245,158,11,.5),inset 0 4px 16px rgba(253,230,138,.6)}}
+.celeb-medal iconify-icon{font-size:50px;color:#422006;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.celeb-medal::after{content:"";position:absolute;inset:8px;border-radius:50%;border:2px solid rgba(253,230,138,.3)}
+.celeb-rays{position:absolute;inset:-60px;pointer-events:none;animation:celebSpin 20s linear infinite}
+@keyframes celebSpin{to{transform:rotate(360deg)}}
+.celeb-ray{position:absolute;left:50%;top:50%;width:2px;height:100px;transform-origin:bottom center;background:linear-gradient(to top,transparent,rgba(245,158,11,.15))}
+.celeb-title{font-size:22px;font-weight:500;color:#FDE68A;letter-spacing:-.5px;margin-bottom:4px;text-shadow:0 0 20px rgba(245,158,11,.3)}
+.celeb-subtitle{font-size:14px;color:#D97706;margin-bottom:4px}
+.celeb-desc{font-size:13px;color:#94A3B8;margin-bottom:24px;line-height:1.6}
+.celeb-actions{display:flex;gap:8px;justify-content:center}
+.confetti-piece{position:fixed;width:8px;height:8px;z-index:1001;pointer-events:none;border-radius:1px;animation:confettiFall linear forwards}
+@keyframes confettiFall{0%{opacity:1;transform:translateY(0) rotate(0deg) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(100vh) rotate(720deg) scale(.5)}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<div class="celeb-overlay" id="celeb-overlay" onclick="if(event.target===this)closeCeleb()">
+<div class="celeb-rays" id="celeb-rays"></div>
+<div class="celeb-inner">
+<div class="celeb-medal" id="celeb-medal"></div>
+<div class="celeb-title" id="celeb-title">Badge unlocked!</div>
+<div class="celeb-subtitle" id="celeb-sub"></div>
+<div class="celeb-desc" id="celeb-desc"></div>
+<div class="celeb-actions">
+<button class="btn btn-sm" style="background:var(--card);border-color:var(--bd)" onclick="shareBadge()"><i class="ti ti-share"></i> Share</button>
+<button class="btn btn-pri btn-sm" onclick="closeCeleb()"><i class="ti ti-check"></i> Awesome!</button>
+</div></div></div>
+
+<div class="screen on" id="s-role">
+<div style="display:flex;justify-content:flex-end;padding-top:.5rem"><button class="theme-btn" onclick="toggleTheme()"><i class="ti ti-sun"></i></button></div>
+<div style="text-align:center;padding:2rem 1rem 1.5rem">
+<div style="font-size:36px;font-weight:500;letter-spacing:-1.5px;margin-bottom:4px">Lenr<span style="color:var(--pri)">.</span></div>
+<div style="font-size:13px;color:var(--tx2);margin-bottom:2rem">Bootcamp learning platform</div>
+<div style="display:flex;flex-direction:column;gap:10px;max-width:300px;margin:0 auto">
+<button class="btn btn-pri" style="padding:13px;font-size:14px" onclick="go('s-login')"><i class="ti ti-school"></i> Student sign in</button>
+<button class="btn" style="padding:13px;font-size:14px" onclick="adminLogin()"><i class="ti ti-key"></i> Admin portal</button>
+</div>
+<div style="margin-top:1.25rem;font-size:11px;color:var(--tx3)">Try: <code>ada@lenr.io</code> · <code>STU001</code></div>
+</div></div>
+
+<div class="screen" id="s-login">
+<div style="max-width:360px;margin:1.5rem auto;padding:0 1rem">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><button class="btn btn-sm btn-ghost" onclick="go('s-role')"><i class="ti ti-arrow-left"></i> Back</button><button class="theme-btn" onclick="toggleTheme()"><i class="ti ti-sun"></i></button></div>
+<div class="card">
+<div style="font-size:20px;font-weight:500;margin-bottom:4px;letter-spacing:-.5px">Welcome back</div>
+<div style="font-size:13px;color:var(--tx2);margin-bottom:1.25rem">Sign in with credentials from your admin</div>
+<div class="input-wrap"><label>Email address</label><input id="stu-email" type="email" placeholder="you@lenr.io"/></div>
+<div class="input-wrap"><label>Student ID</label><input id="stu-id" type="text" placeholder="e.g. STU001"/></div>
+<div style="font-size:12px;color:var(--dan);display:none;margin-bottom:8px" id="login-err">Invalid credentials. Try ada@lenr.io · STU001</div>
+<button class="btn btn-pri" style="width:100%" onclick="studentLogin()">Sign in <i class="ti ti-arrow-right"></i></button>
+</div></div></div>
+
+<div class="screen" id="s-onboard"><div style="max-width:520px;margin:0 auto;padding:1rem">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem"><div><div style="font-size:18px;font-weight:500;letter-spacing:-.5px">Before you begin</div><div style="font-size:13px;color:var(--tx2);margin-top:2px">Quick onboarding</div></div><button class="theme-btn" onclick="toggleTheme()"><i class="ti ti-sun"></i></button></div>
+<div style="display:flex;gap:6px;margin-bottom:1.25rem" id="ob-dots"></div>
+<div id="ob-content"></div>
+<div style="display:flex;gap:8px;margin-top:1.25rem"><button class="btn btn-sm btn-ghost" id="ob-back" onclick="obNav(-1)"><i class="ti ti-arrow-left"></i> Back</button><button class="btn btn-pri btn-sm" id="ob-next" onclick="obNav(1)" style="flex:1">Continue <i class="ti ti-arrow-right"></i></button></div>
+</div></div>
+
+<div class="screen" id="s-dash">
+<div style="display:flex;align-items:center;gap:10px;padding-bottom:1rem;border-bottom:.5px solid var(--bd);margin-bottom:1rem">
+<div class="avatar" id="dash-av" style="background:var(--bl-s);color:var(--bl-t);width:38px;height:38px;font-size:13px">AO</div>
+<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="dash-name"></div><div style="font-size:11px;color:var(--tx2)" id="dash-team"></div></div>
+<div style="display:flex;align-items:center;gap:5px;padding:5px 10px;background:var(--am-s);border-radius:99px;font-size:13px;font-weight:500;color:var(--am-t)"><i class="ti ti-flame"></i> <span id="hdr-streak">3</span></div>
+<button class="theme-btn" onclick="toggleTheme()"><i class="ti ti-sun"></i></button>
+<button class="btn btn-sm btn-ghost" onclick="go('s-role')"><i class="ti ti-logout"></i></button>
+</div>
+<div class="tabs"><button class="tab on" id="t-home" onclick="dTab('home')"><i class="ti ti-home"></i> Home</button><button class="tab" id="t-tasks" onclick="dTab('tasks')"><i class="ti ti-checklist"></i> Tasks</button><button class="tab" id="t-badges" onclick="dTab('badges')"><i class="ti ti-medal"></i> Badges</button><button class="tab" id="t-lb" onclick="dTab('lb')"><i class="ti ti-trophy"></i> Ranks</button><button class="tab" id="t-profile" onclick="dTab('profile')"><i class="ti ti-user"></i> Profile</button></div>
+<div id="d-home"></div><div id="d-tasks" style="display:none"></div><div id="d-badges" style="display:none"></div><div id="d-lb" style="display:none"></div><div id="d-profile" style="display:none"></div>
+</div>
+
+<div class="screen" id="s-proof"><div style="padding:0 0 1rem">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><button class="btn btn-sm btn-ghost" onclick="cancelProof()"><i class="ti ti-arrow-left"></i> Back</button><button class="theme-btn" onclick="toggleTheme()"><i class="ti ti-sun"></i></button></div>
+<div class="card">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap"><span class="pill pill-bl" id="proof-team">Team Alpha</span><span class="pill pill-gn" id="proof-xp">+40 XP</span></div>
+<div style="font-size:18px;font-weight:500;letter-spacing:-.3px;margin:8px 0 4px" id="proof-title"></div>
+<div style="font-size:13px;color:var(--tx2);margin-bottom:1.25rem">Submit proof of completion. Admin will review and award XP.</div>
+<div class="input-wrap"><label>Description <span style="color:var(--dan)">*</span></label><textarea id="proof-desc" placeholder="Briefly describe what you did..." rows="4" style="resize:vertical;min-height:90px"></textarea></div>
+<label style="font-size:12px;color:var(--tx2);font-weight:500;display:block;margin-bottom:5px">Proof file <span style="color:var(--dan)">*</span></label>
+<div class="upload-zone" id="upload-zone" onclick="document.getElementById('proof-file').click()"><input type="file" id="proof-file" style="display:none" accept="image/*,application/pdf,.doc,.docx"/>
+<div id="upload-empty"><i class="ti ti-cloud-upload" style="font-size:28px;color:var(--tx3)"></i><div style="font-size:13px;font-weight:500;margin-top:8px">Click to upload</div><div style="font-size:11px;color:var(--tx3);margin-top:2px">PNG, JPG, PDF, or DOC</div></div>
+<div id="upload-filled" style="display:none"><i class="ti ti-file-check" style="font-size:28px;color:var(--suc)"></i><div style="font-size:13px;font-weight:500;margin-top:8px;color:var(--suc-t)" id="upload-name"></div></div></div>
+<div style="display:flex;gap:8px;margin-top:1.25rem"><button class="btn btn-sm" style="flex:1" onclick="cancelProof()">Cancel</button><button class="btn btn-pri btn-sm" style="flex:2" onclick="submitProof()"><i class="ti ti-send"></i> Submit</button></div>
+</div></div></div>
+
+<div class="screen" id="s-admin">
+<div style="display:flex;align-items:center;gap:10px;padding-bottom:1rem;border-bottom:.5px solid var(--bd);margin-bottom:1rem">
+<div class="avatar" style="background:var(--bl-s);color:var(--bl-t);width:38px;height:38px;font-size:13px">AD</div>
+<div style="flex:1"><div style="font-size:15px;font-weight:500">Admin portal</div><div style="font-size:11px;color:var(--tx2)">Lenr · Cohort 4</div></div>
+<button class="theme-btn" onclick="toggleTheme()"><i class="ti ti-sun"></i></button>
+<button class="btn btn-sm btn-ghost" onclick="go('s-role')"><i class="ti ti-logout"></i></button>
+</div>
+<div style="display:flex;flex-direction:column;gap:3px;margin-bottom:1rem">
+<button class="side-link on" onclick="adTab('overview')"><i class="ti ti-home"></i> Overview</button>
+<button class="side-link" onclick="adTab('students')"><i class="ti ti-users"></i> Students</button>
+<button class="side-link" onclick="adTab('teams')"><i class="ti ti-layout-columns"></i> Teams & tasks</button>
+<button class="side-link" onclick="adTab('submissions')"><i class="ti ti-file-check"></i> Submissions <span class="pill pill-am" style="margin-left:auto" id="sub-count">2</span></button>
+<button class="side-link" onclick="adTab('rules')"><i class="ti ti-file-text"></i> Rules</button>
+</div>
+<div id="ad-overview"></div><div id="ad-students" style="display:none"></div><div id="ad-teams" style="display:none"></div><div id="ad-submissions" style="display:none"></div><div id="ad-rules" style="display:none"></div>
+</div>
+</div>
+
+<script>
+function applyTheme(t){document.body.classList.toggle("light",t==="light");document.querySelectorAll(".theme-btn i").forEach(i=>i.className=t==="light"?"ti ti-moon":"ti ti-sun")}
+function toggleTheme(){const n=document.body.classList.contains("light")?"dark":"light";localStorage.setItem("lenr_theme",n);applyTheme(n)}
+(function(){let t=localStorage.getItem("lenr_theme");if(!t)t=window.matchMedia&&window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark";applyTheme(t)})();
+
+const LEVELS=[{n:"Rookie",xp:0},{n:"Hustler",xp:200},{n:"Builder",xp:500},{n:"Expert",xp:1000},{n:"Elite",xp:2000},{n:"Legend",xp:3500}];
+const TONES={Alpha:{p:"pill-bl",av:["var(--bl-s)","var(--bl-t)"]},Beta:{p:"pill-pk",av:["var(--pk-s)","var(--pk-t)"]},Gamma:{p:"pill-am",av:["var(--am-s)","var(--am-t)"]},Delta:{p:"pill-gn",av:["var(--gn-s)","var(--gn-t)"]}};
+const DB={students:[{id:"STU001",email:"ada@lenr.io",name:"Ada Okafor",team:"Alpha",xp:120,streak:3,done:["A1"],joined:"May 2026"},{id:"STU002",email:"kofi@lenr.io",name:"Kofi Mensah",team:"Beta",xp:980,streak:14,done:["B1","B2","B3","other_A1"]},{id:"STU003",email:"sade@lenr.io",name:"Sade Adeyemi",team:"Alpha",xp:870,streak:9,done:["A1","A2"]},{id:"STU004",email:"tunde@lenr.io",name:"Tunde Bello",team:"Gamma",xp:740,streak:7,done:["G1","G2","G3"]},{id:"STU005",email:"ngozi@lenr.io",name:"Ngozi Eze",team:"Delta",xp:620,streak:5,done:["D1"]},{id:"STU006",email:"emeka@lenr.io",name:"Emeka Obi",team:"Beta",xp:390,streak:2,done:["B1"]}],
+teams:{Alpha:{goal:"Build a fintech MVP",tasks:[{id:"A1",title:"Define product requirements doc",xp:40},{id:"A2",title:"Create wireframes for core screens",xp:50},{id:"A3",title:"Set up project repo & CI pipeline",xp:60},{id:"A4",title:"Build authentication flow",xp:70}]},Beta:{goal:"Design a SaaS onboarding flow",tasks:[{id:"B1",title:"User research — 3 interviews",xp:45},{id:"B2",title:"Map current onboarding funnel",xp:35},{id:"B3",title:"Prototype new flow in Figma",xp:55}]},Gamma:{goal:"Launch a growth campaign",tasks:[{id:"G1",title:"Audit competitor marketing",xp:30},{id:"G2",title:"Write 3 content briefs",xp:40},{id:"G3",title:"Set up analytics dashboard",xp:50}]},Delta:{goal:"Build a data pipeline",tasks:[{id:"D1",title:"Define data schema & sources",xp:40},{id:"D2",title:"Write ETL scripts (Python)",xp:70},{id:"D3",title:"Create Tableau dashboard",xp:60}]}},
+rules:[{title:"Participation",body:"Attend all live sessions. Mark tasks within 24 hrs."},{title:"Team collaboration",body:"Every member must contribute to at least one shared task per week."},{title:"XP & streaks",body:"Earn XP on approved submissions. Lose streak if you skip 2+ days."},{title:"Leaderboard",body:"Rankings reset every cohort. Top 3 earn certificates."},{title:"Code of conduct",body:"Be kind, constructive, and original. Zero tolerance for plagiarism."}],
+submissions:[{id:"sub1",student:"STU003",taskId:"A2",team:"Alpha",desc:"Built 6 wireframes for onboarding, dashboard, and transfer screens.",file:"wireframes_v2.fig",size:"2.4 MB",status:"pending",submittedAt:"2026-06-14 16:42",xp:50,studentKey:"A2"},{id:"sub2",student:"STU006",taskId:"B1",team:"Beta",desc:"Interviewed 3 SaaS users about onboarding pain points.",file:"user_interviews.pdf",size:"1.8 MB",status:"pending",submittedAt:"2026-06-15 09:15",xp:45,studentKey:"B1"}],
+pendingByStudent:{}};
+const BADGES=[{id:"first",name:"First step",req:"Complete 1st task",icon:"game-icons:flag-objective",check:s=>s.done.length>=1},{id:"trio",name:"Trio",req:"Complete 3 tasks",icon:"game-icons:trophy-cup",check:s=>s.done.length>=3},{id:"streak3",name:"Spark",req:"3-day streak",icon:"game-icons:flame",check:s=>s.streak>=3},{id:"streak7",name:"Blaze",req:"7-day streak",icon:"game-icons:fire-ring",check:s=>s.streak>=7},{id:"xp500",name:"500 club",req:"Earn 500 XP",icon:"game-icons:gem-chain",check:s=>s.xp>=500},{id:"xp1k",name:"Builder",req:"Earn 1000 XP",icon:"game-icons:jewel-crown",check:s=>s.xp>=1000},{id:"cross",name:"Ally",req:"Help another team",icon:"game-icons:handshake",check:s=>s.done.some(d=>d.startsWith("other_"))},{id:"top3",name:"Podium",req:"Reach top 3",icon:"game-icons:winged-shield",check:s=>[...DB.students].sort((a,b)=>b.xp-a.xp).findIndex(x=>x.id===s.id)<3}];
+let current=null,obStep=0,pendingTask=null,uploadedFile=null,earnedBefore=new Set(),celebBadge=null;
+function go(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));document.getElementById(id).classList.add("on");window.scrollTo(0,0)}
+function toast(msg){const el=document.createElement("div");el.style.cssText="position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--suc);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:500;z-index:99;box-shadow:0 4px 12px rgba(0,0,0,.3);display:flex;align-items:center;gap:6px;animation:celebPop .3s ease";el.innerHTML='<i class="ti ti-circle-check"></i> '+msg;document.body.appendChild(el);setTimeout(()=>el.remove(),3000)}
+(function(){const r=document.getElementById("celeb-rays");for(let i=0;i<16;i++){const d=document.createElement("div");d.className="celeb-ray";d.style.transform=`rotate(${i*22.5}deg)`;r.appendChild(d)}})();
+function spawnConfetti(){const c=["#F59E0B","#FDE68A","#DC2626","#3B82F6","#10B981","#8B5CF6","#EC4899","#F97316"];for(let i=0;i<60;i++){const p=document.createElement("div");p.className="confetti-piece";p.style.cssText=`left:${Math.random()*100}%;top:-10px;background:${c[i%c.length]};width:${6+Math.random()*6}px;height:${6+Math.random()*6}px;border-radius:${Math.random()>.5?"50%":"1px"};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.8}s`;document.body.appendChild(p);setTimeout(()=>p.remove(),5000)}}
+function showCelebration(b){celebBadge=b;document.getElementById("celeb-medal").innerHTML=`<iconify-icon icon="${b.icon}"></iconify-icon>`;document.getElementById("celeb-title").textContent="Badge unlocked!";document.getElementById("celeb-sub").textContent=b.name;document.getElementById("celeb-desc").textContent=b.req+". Keep going!";document.getElementById("celeb-overlay").classList.add("show");spawnConfetti()}
+function closeCeleb(){document.getElementById("celeb-overlay").classList.remove("show");celebBadge=null}
+function shareBadge(){const t=`I unlocked "${celebBadge?.name}" on Lenr! 🏅 ${celebBadge?.req}`;if(navigator.share)navigator.share({title:"Lenr Badge",text:t}).catch(()=>{});else{navigator.clipboard?.writeText(t);toast("Copied to clipboard!")}closeCeleb()}
+function checkNewBadges(){if(!current)return;BADGES.forEach(b=>{if(b.check(current)&&!earnedBefore.has(b.id)){earnedBefore.add(b.id);setTimeout(()=>showCelebration(b),600)}})}
+function studentLogin(){const e=document.getElementById("stu-email").value.trim().toLowerCase(),id=document.getElementById("stu-id").value.trim().toUpperCase(),s=DB.students.find(x=>x.email===e&&x.id===id);if(!s){document.getElementById("login-err").style.display="block";return}document.getElementById("login-err").style.display="none";current=s;obStep=0;earnedBefore=new Set(BADGES.filter(b=>b.check(s)).map(b=>b.id));renderOnboard();go("s-onboard")}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&document.getElementById("s-login").classList.contains("on"))studentLogin()});
+function adminLogin(){go("s-admin");adTab("overview")}
+function getLevel(xp){for(let i=LEVELS.length-1;i>=0;i--)if(xp>=LEVELS[i].xp)return i;return 0}
+function getLvlProg(s){const i=getLevel(s.xp),l=LEVELS[i],n=LEVELS[i+1]||l;return{i,lvl:l,nxt:n,pct:i>=LEVELS.length-1?100:Math.round(((s.xp-l.xp)/(n.xp-l.xp))*100)}}
+function renderOnboard(){document.getElementById("ob-dots").innerHTML=Array.from({length:4},(_,i)=>`<div class="dot${i<=obStep?" on":""}"></div>`).join("");document.getElementById("ob-back").style.display=obStep===0?"none":"inline-flex";document.getElementById("ob-next").innerHTML=obStep===3?'Enter dashboard <i class="ti ti-arrow-right"></i>':'Continue <i class="ti ti-arrow-right"></i>';const tn=TONES[current.team],steps=[`<div class="card" style="text-align:center;padding:2rem 1.5rem"><div style="font-size:36px;margin-bottom:12px">👋</div><div style="font-size:20px;font-weight:500;letter-spacing:-.5px;margin-bottom:6px">Welcome, ${current.name.split(" ")[0]}!</div><div style="font-size:13px;color:var(--tx2);line-height:1.7">You've been assigned to <span class="pill ${tn.p}">Team ${current.team}</span></div></div>`,`<div class="card"><div style="font-size:15px;font-weight:500;margin-bottom:12px">Platform rules</div>${DB.rules.map(r=>`<div style="padding:10px 0;border-bottom:.5px solid var(--n100)"><div style="font-size:13px;font-weight:500;margin-bottom:3px">${r.title}</div><div style="font-size:13px;color:var(--tx2);line-height:1.6">${r.body}</div></div>`).join("")}</div>`,`<div class="card"><div style="font-size:15px;font-weight:500;margin-bottom:12px">How it works</div>${[["ti-flame","Streaks","Complete tasks daily to keep your streak.","var(--am-s)","var(--am-t)"],["ti-target","XP & levels","Earn XP, climb from Rookie to Legend.","var(--bl-s)","var(--bl-t)"],["ti-trophy","Leaderboard","Individual + team boards. Top 3 earn certs.","var(--in-s)","var(--in-t)"],["ti-medal","Badges","Unlock game-style badges for achievements.","var(--pk-s)","var(--pk-t)"]].map(([ic,t,b,bg,c])=>`<div style="display:flex;gap:12px;padding:10px 0;border-bottom:.5px solid var(--n100)"><div style="width:36px;height:36px;border-radius:10px;background:${bg};color:${c};display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ${ic}"></i></div><div style="flex:1"><div style="font-size:13px;font-weight:500;margin-bottom:2px">${t}</div><div style="font-size:12px;color:var(--tx2);line-height:1.6">${b}</div></div></div>`).join("")}</div>`,`<div class="card"><div style="font-size:15px;font-weight:500;margin-bottom:6px">Your team: ${current.team}</div><div style="background:var(--pri-s);border-radius:12px;padding:14px;margin:12px 0;border:.5px solid var(--pri-sb)"><div style="font-size:11px;color:var(--pri-t);font-weight:500;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Project goal</div><div style="font-size:14px;color:var(--pri-t)">${DB.teams[current.team].goal}</div></div>${DB.teams[current.team].tasks.map(t=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:.5px solid var(--n100)"><div class="check"></div><div style="flex:1;font-size:13px">${t.title}</div><span class="pill pill-bl">+${t.xp}</span></div>`).join("")}</div>`];document.getElementById("ob-content").innerHTML=steps[obStep]}
+function obNav(d){obStep+=d;if(obStep>=4){renderDash();go("s-dash");dTab("home");toast("Welcome! "+current.streak+"-day streak active!");return}renderOnboard()}
+function renderDash(){const s=current,tn=TONES[s.team],init=s.name.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();document.getElementById("dash-av").textContent=init;document.getElementById("dash-av").style.background=tn.av[0];document.getElementById("dash-av").style.color=tn.av[1];document.getElementById("dash-name").textContent=s.name;document.getElementById("dash-team").innerHTML=`Team ${s.team} · ${LEVELS[getLevel(s.xp)].n}`;document.getElementById("hdr-streak").textContent=s.streak;renderHome();renderTasks();renderBadges();renderLB();renderProfile()}
+function dTab(t){["home","tasks","badges","lb","profile"].forEach(x=>{document.getElementById("d-"+x).style.display=x===t?"block":"none";document.getElementById("t-"+x).classList.toggle("on",x===t)})}
+function renderHome(){const s=current,p=getLvlProg(s),myT=DB.teams[s.team].tasks,done=myT.filter(t=>s.done.includes(t.id)).length,pC=Object.keys(DB.pendingByStudent[s.id]||{}).length,rank=[...DB.students].sort((a,b)=>b.xp-a.xp).findIndex(x=>x.id===s.id)+1;document.getElementById("d-home").innerHTML=`${pC>0?`<div class="celebration"><i class="ti ti-clock-hour-4" style="color:var(--am-t);font-size:18px"></i><div style="flex:1"><div style="font-size:13px;font-weight:500;color:var(--am-t)">${pC} pending review</div></div></div>`:""}<div class="card" style="margin-bottom:12px"><div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px"><div><div style="font-size:11px;color:var(--tx2);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">${p.lvl.n}</div><div style="font-size:26px;font-weight:500;letter-spacing:-.8px">${s.xp} XP</div></div><div style="text-align:right;font-size:11px;color:var(--tx2)">${p.i<LEVELS.length-1?`${p.nxt.xp-s.xp} to ${p.nxt.n}`:"Max"}</div></div><div class="xp-bar-bg"><div class="xp-bar-fill" style="width:${p.pct}%"></div></div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem"><div class="stat-card"><div class="stat-val" style="color:var(--am-str)">${s.streak}</div><div class="stat-lbl"><i class="ti ti-flame"></i> streak</div></div><div class="stat-card"><div class="stat-val">${done}/${myT.length}</div><div class="stat-lbl"><i class="ti ti-check"></i> tasks</div></div><div class="stat-card"><div class="stat-val" style="color:var(--pri)">#${rank}</div><div class="stat-lbl"><i class="ti ti-trophy"></i> rank</div></div></div><div class="section-hd"><span>Up next</span><button class="btn btn-sm btn-ghost" onclick="dTab('tasks')">All <i class="ti ti-arrow-right"></i></button></div>${myT.filter(t=>!s.done.includes(t.id)&&!(DB.pendingByStudent[s.id]||{})[t.id]).slice(0,2).map(t=>`<div class="task-card" onclick="startProof('${t.id}','my')"><div class="check"></div><div style="flex:1;min-width:0"><div class="ttitle" style="font-size:13px;font-weight:500">${t.title}</div><div style="font-size:11px;color:var(--tx2);margin-top:2px">Team ${s.team}</div></div><span class="pill pill-bl">+${t.xp}</span></div>`).join("")||'<div style="text-align:center;padding:1.5rem;color:var(--tx2);font-size:13px">All caught up! 🎉</div>'}`}
+function renderTasks(){const s=current,myT=DB.teams[s.team].tasks,done=myT.filter(t=>s.done.includes(t.id)).length,showO=localStorage.getItem("lenr_showOther")==="1";let h=`<div class="section-hd"><span>My team tasks</span><span style="text-transform:none;letter-spacing:0;color:var(--tx);font-weight:500">${done}/${myT.length}</span></div>`;myT.forEach(t=>{const d=s.done.includes(t.id),p=(DB.pendingByStudent[s.id]||{})[t.id];h+=`<div class="task-card${d?" done":""}${p&&!d?" pending":""}" ${d||p?"":`onclick="startProof('${t.id}','my')"`}><div class="check ${d?"done":p?"pending":""}">${d?'<i class="ti ti-check"></i>':p?'<i class="ti ti-clock"></i>':""}</div><div style="flex:1;min-width:0"><div class="ttitle" style="font-size:13px;font-weight:500">${t.title}</div>${p&&!d?'<div style="font-size:11px;color:var(--warn-t);margin-top:2px">Pending review</div>':""}</div><span class="pill pill-bl">+${t.xp}</span></div>`});h+=`<div style="background:var(--n50);border-radius:12px;padding:12px 14px;margin-top:1rem;display:flex;align-items:center;gap:12px;border:.5px solid var(--bd)"><i class="ti ti-arrows-shuffle" style="font-size:18px;color:var(--pri)"></i><div style="flex:1"><div style="font-size:13px;font-weight:500">Help other teams</div><div style="font-size:11px;color:var(--tx2)">Earn 40% bonus XP</div></div><label class="switch"><input type="checkbox" ${showO?"checked":""} onchange="toggleO(this.checked)"><span class="slider"></span></label></div>`;if(showO){h+=`<div class="section-hd" style="margin-top:1rem">Other teams <span class="pill pill-gn" style="text-transform:none;letter-spacing:0">Optional</span></div>`;Object.entries(DB.teams).forEach(([team,d])=>{if(team===s.team)return;const tn=TONES[team];h+=`<div style="margin-bottom:12px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span class="pill ${tn.p}">Team ${team}</span><span style="font-size:11px;color:var(--tx2)">${d.goal}</span></div>`;d.tasks.forEach(t=>{const id2="other_"+t.id,d2=s.done.includes(id2),p2=(DB.pendingByStudent[s.id]||{})[id2],bxp=Math.round(t.xp*.4);h+=`<div class="task-card${d2?" done":""}${p2&&!d2?" pending":""}" ${d2||p2?"":`onclick="startProof('${t.id}','other_${team}')"`}><div class="check ${d2?"done":p2?"pending":""}">${d2?'<i class="ti ti-check"></i>':p2?'<i class="ti ti-clock"></i>':""}</div><div style="flex:1;min-width:0"><div class="ttitle" style="font-size:13px;font-weight:500">${t.title}</div></div><span class="pill pill-gn">+${bxp}</span></div>`});h+="</div>"})}document.getElementById("d-tasks").innerHTML=h}
+function toggleO(v){localStorage.setItem("lenr_showOther",v?"1":"0");renderTasks()}
+function startProof(tid,ctx){let task,team,xp;if(ctx==="my"){task=DB.teams[current.team].tasks.find(t=>t.id===tid);team=current.team;xp=task.xp;pendingTask={id:tid,task,team,xp,key:tid}}else{const ot=ctx.split("_")[1];task=DB.teams[ot].tasks.find(t=>t.id===tid);team=ot;xp=Math.round(task.xp*.4);pendingTask={id:tid,task,team,xp,key:"other_"+tid,isOther:true}}document.getElementById("proof-title").textContent=task.title;document.getElementById("proof-team").className="pill "+TONES[team].p;document.getElementById("proof-team").textContent="Team "+team;document.getElementById("proof-xp").textContent="+"+xp+" XP";document.getElementById("proof-desc").value="";document.getElementById("upload-zone").classList.remove("has-file");document.getElementById("upload-empty").style.display="block";document.getElementById("upload-filled").style.display="none";uploadedFile=null;go("s-proof")}
+document.getElementById("proof-file").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;uploadedFile=f;document.getElementById("upload-zone").classList.add("has-file");document.getElementById("upload-empty").style.display="none";document.getElementById("upload-filled").style.display="block";document.getElementById("upload-name").textContent=f.name});
+function cancelProof(){go("s-dash");dTab("tasks")}
+function submitProof(){const desc=document.getElementById("proof-desc").value.trim();if(!desc||!uploadedFile){toast("Add description and file");return}if(!DB.pendingByStudent[current.id])DB.pendingByStudent[current.id]={};DB.pendingByStudent[current.id][pendingTask.key]=true;DB.submissions.unshift({id:"sub_"+Date.now(),student:current.id,taskId:pendingTask.id,team:pendingTask.team,desc,file:uploadedFile.name,size:(uploadedFile.size/1048576).toFixed(1)+" MB",status:"pending",submittedAt:new Date().toISOString().slice(0,16).replace("T"," "),isOther:pendingTask.isOther,xp:pendingTask.xp,studentKey:pendingTask.key});toast("Submitted! Pending review");go("s-dash");dTab("tasks");renderTasks();renderHome();checkNewBadges()}
+function renderBadges(){const earned=BADGES.filter(b=>b.check(current)).length;document.getElementById("d-badges").innerHTML=`<div class="card" style="text-align:center;padding:1.5rem;margin-bottom:1rem"><div style="font-size:11px;color:var(--tx2);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">Collected</div><div style="font-size:28px;font-weight:500;letter-spacing:-.8px">${earned} <span style="color:var(--tx3);font-size:18px">/ ${BADGES.length}</span></div><div class="xp-bar-bg" style="margin-top:12px"><div class="xp-bar-fill" style="width:${Math.round(earned/BADGES.length*100)}%"></div></div></div><div class="badge-grid">${BADGES.map(b=>{const got=b.check(current);return `<div class="badge-card ${got?"earned":"locked"}" ${got?`onclick="showCelebration(BADGES.find(x=>x.id==='${b.id}'))"`:""}>
+<div class="badge-wings"><div class="wing l1"></div><div class="wing l2"></div><div class="wing l3"></div><div class="wing r1"></div><div class="wing r2"></div><div class="wing r3"></div></div>
+<div class="badge-medal"><iconify-icon icon="${b.icon}"></iconify-icon></div>
+<div class="badge-ribbon"><span></span><span></span></div>
+<div class="badge-name">${b.name}</div><div class="badge-req">${b.req}</div>
+${got?'<div class="badge-earned-tag"><i class="ti ti-check"></i> Earned</div>':""}</div>`}).join("")}</div>`}
+function renderLB(){const all=DB.students.map(s=>s.id===current.id?current:s).sort((a,b)=>b.xp-a.xp),mc=["gold","silver","bronze"];let h=`<div class="tabs"><button class="tab on" id="lbi" onclick="lbT('ind')">Individual</button><button class="tab" id="lbt" onclick="lbT('team')">Team</button></div><div id="lb-ind">`;all.forEach((s,i)=>{const me=s.id===current.id,init=s.name.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase(),tn=TONES[s.team];h+=`<div class="lb-row${me?" me":""}"><div class="medal ${mc[i]||""}">${i+1}</div><div class="avatar" style="background:${tn.av[0]};color:${tn.av[1]};width:32px;height:32px;font-size:11px">${init}</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500">${me?"You":s.name}</div><span class="pill ${tn.p}">Team ${s.team}</span></div><div style="text-align:right"><div style="font-size:13px;font-weight:500">${s.xp} XP</div><div style="font-size:11px;color:var(--am-str)"><i class="ti ti-flame"></i> ${s.streak}d</div></div></div>`});h+=`</div><div id="lb-team" style="display:none">`;const sc={};Object.keys(DB.teams).forEach(t=>sc[t]={xp:0,m:0});all.forEach(s=>{if(sc[s.team]){sc[s.team].xp+=s.xp;sc[s.team].m++}});Object.entries(sc).sort((a,b)=>b[1].xp-a[1].xp).forEach(([t,d],i)=>{const tn=TONES[t],mine=t===current.team;h+=`<div class="lb-row${mine?" me":""}"><div class="medal ${mc[i]||""}">${i+1}</div><span class="pill ${tn.p}">Team ${t}</span><div style="flex:1;font-size:11px;color:var(--tx2);margin-left:8px">${d.m} members</div><div style="font-size:13px;font-weight:500">${d.xp} XP</div></div>`});h+="</div>";document.getElementById("d-lb").innerHTML=h}
+function lbT(t){document.getElementById("lb-ind").style.display=t==="ind"?"block":"none";document.getElementById("lb-team").style.display=t==="team"?"block":"none";document.getElementById("lbi").classList.toggle("on",t==="ind");document.getElementById("lbt").classList.toggle("on",t==="team")}
+function renderProfile(){const s=current,tn=TONES[s.team],init=s.name.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase(),p=getLvlProg(s),earned=BADGES.filter(b=>b.check(s)),rank=[...DB.students].sort((a,b)=>b.xp-a.xp).findIndex(x=>x.id===s.id)+1;document.getElementById("d-profile").innerHTML=`<div class="card" style="text-align:center;padding:1.5rem 1.25rem;margin-bottom:12px"><div class="avatar" style="background:${tn.av[0]};color:${tn.av[1]};width:64px;height:64px;font-size:20px;margin:0 auto 12px">${init}</div><div style="font-size:18px;font-weight:500;letter-spacing:-.5px">${s.name}</div><div style="font-size:13px;color:var(--tx2);margin-top:2px">${s.email}</div><div style="margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><span class="pill ${tn.p}">Team ${s.team}</span><span class="pill pill-pu">${p.lvl.n}</span><span class="pill pill-am"><i class="ti ti-flame"></i> ${s.streak}d</span></div></div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px"><div class="stat-card"><div class="stat-val" style="color:var(--pri)">${s.xp}</div><div class="stat-lbl">Total XP</div></div><div class="stat-card"><div class="stat-val">#${rank}</div><div class="stat-lbl">Rank</div></div></div><div class="card" style="margin-bottom:12px"><div class="section-hd">Account</div><div class="kv"><div class="k">Student ID</div><div class="v">${s.id}</div></div><div class="kv"><div class="k">Team</div><div class="v">Team ${s.team}</div></div><div class="kv"><div class="k">Project</div><div class="v" style="font-weight:400;font-size:12px;color:var(--tx2);text-align:right;max-width:55%">${DB.teams[s.team].goal}</div></div><div class="kv"><div class="k">Joined</div><div class="v">${s.joined}</div></div></div><div class="card"><div class="section-hd"><span>Badges (${earned.length})</span><button class="btn btn-sm btn-ghost" onclick="dTab('badges')">All <i class="ti ti-arrow-right"></i></button></div>${earned.length===0?'<div style="font-size:13px;color:var(--tx2);text-align:center;padding:.5rem 0">Complete tasks to earn badges</div>':`<div style="display:flex;gap:8px;flex-wrap:wrap">${earned.slice(0,4).map(b=>`<div style="display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--am-s);border-radius:99px;border:.5px solid var(--am-str)"><iconify-icon icon="${b.icon}" style="font-size:14px;color:var(--am-t)"></iconify-icon><span style="font-size:12px;font-weight:500;color:var(--am-t)">${b.name}</span></div>`).join("")}</div>`}</div>`}
+function adTab(t){["overview","students","teams","submissions","rules"].forEach(x=>document.getElementById("ad-"+x).style.display=x===t?"block":"none");document.querySelectorAll(".side-link").forEach((b,i)=>b.classList.toggle("on",["overview","students","teams","submissions","rules"][i]===t));({overview:renderAdO,students:renderAdS,teams:renderAdT,submissions:renderAdSub,rules:renderAdR})[t]();const pc=DB.submissions.filter(s=>s.status==="pending").length;const el=document.getElementById("sub-count");el.textContent=pc;el.style.display=pc?"inline-flex":"none"}
+function renderAdO(){const tot=DB.students.length,avg=Math.round(DB.students.reduce((a,s)=>a+s.xp,0)/tot),pend=DB.submissions.filter(s=>s.status==="pending").length;document.getElementById("ad-overview").innerHTML=`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem"><div class="stat-card"><div class="stat-val">${tot}</div><div class="stat-lbl">Students</div></div><div class="stat-card"><div class="stat-val" style="color:var(--pri)">${avg}</div><div class="stat-lbl">Avg XP</div></div><div class="stat-card"><div class="stat-val" style="color:var(--am-str)">${pend}</div><div class="stat-lbl">Pending</div></div><div class="stat-card"><div class="stat-val" style="color:var(--suc)">${Object.keys(DB.teams).length}</div><div class="stat-lbl">Teams</div></div></div><div class="card"><div class="section-hd">Top performers</div>${[...DB.students].sort((a,b)=>b.xp-a.xp).slice(0,5).map((s,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:.5px solid var(--n100)"><div class="medal ${["gold","silver","bronze"][i]||""}">${i+1}</div><div style="flex:1;font-size:13px">${s.name} <span class="pill ${TONES[s.team].p}">${s.team}</span></div><div style="font-size:13px;font-weight:500;color:var(--pri)">${s.xp} XP</div></div>`).join("")}</div>`}
+function renderAdS(){document.getElementById("ad-students").innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:10px"><div class="section-hd" style="margin:0">Students (${DB.students.length})</div><button class="btn btn-pri btn-sm" onclick="toast('Add student')"><i class="ti ti-plus"></i> Add</button></div>${DB.students.map(s=>{const tn=TONES[s.team],init=s.name.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();return `<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border:.5px solid var(--bd);border-radius:12px;margin-bottom:6px"><div class="avatar" style="background:${tn.av[0]};color:${tn.av[1]};width:36px;height:36px;font-size:12px">${init}</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500">${s.name}</div><div style="font-size:11px;color:var(--tx2)">${s.email}</div></div><span class="pill ${tn.p}">${s.team}</span><div style="font-size:13px;font-weight:500;color:var(--pri);min-width:50px;text-align:right">${s.xp} XP</div></div>`}).join("")}`}
+function renderAdT(){document.getElementById("ad-teams").innerHTML=Object.entries(DB.teams).map(([t,d])=>{const tn=TONES[t];return `<div class="card" style="margin-bottom:10px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span class="pill ${tn.p}">Team ${t}</span><div style="flex:1;font-size:12px;color:var(--tx2)">${d.goal}</div></div>${d.tasks.map(tk=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:.5px solid var(--n100)"><div style="flex:1;font-size:13px">${tk.title}</div><span class="pill pill-bl">+${tk.xp}</span></div>`).join("")}<button class="btn btn-sm" style="margin-top:10px" onclick="toast('Add task')"><i class="ti ti-plus"></i> Add task</button></div>`}).join("")}
+function renderAdSub(){const pend=DB.submissions.filter(s=>s.status==="pending"),rev=DB.submissions.filter(s=>s.status!=="pending");document.getElementById("ad-submissions").innerHTML=`<div class="section-hd">Pending (${pend.length})</div>${pend.length===0?'<div class="card" style="text-align:center;color:var(--tx2);font-size:13px;padding:1.5rem">No pending</div>':pend.map(sub=>{const stu=DB.students.find(x=>x.id===sub.student),tn=TONES[sub.team],task=DB.teams[sub.team].tasks.find(t=>t.id===sub.taskId);return `<div class="card" style="margin-bottom:10px;border-color:var(--warn-bd);background:var(--warn-bg)"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><div class="avatar" style="background:${tn.av[0]};color:${tn.av[1]};width:32px;height:32px;font-size:11px">${stu.name.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase()}</div><div style="flex:1"><div style="font-size:13px;font-weight:500">${stu.name}</div><div style="font-size:11px;color:var(--tx2)">${sub.submittedAt}</div></div><span class="pill ${tn.p}">${sub.team}</span></div><div style="font-size:13px;font-weight:500;margin-bottom:4px">${task?task.title:sub.taskId}</div><div style="background:var(--card);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.6;margin-bottom:10px;border:.5px solid var(--warn-bd)">${sub.desc}</div><div class="proof-thumb" style="margin-bottom:12px"><i class="ti ti-file-text" style="font-size:18px;color:var(--tx2)"></i><div style="flex:1"><div style="font-size:12px;font-weight:500">${sub.file}</div><div style="font-size:11px;color:var(--tx2)">${sub.size}</div></div></div><div style="display:flex;gap:8px"><button class="btn btn-sm" style="flex:1;background:var(--dan-s);color:var(--dan-t);border-color:var(--dan-bd)" onclick="reviewSub('${sub.id}','reject')"><i class="ti ti-x"></i> Reject</button><button class="btn btn-suc btn-sm" style="flex:2" onclick="reviewSub('${sub.id}','approve')"><i class="ti ti-check"></i> Approve +${sub.xp} XP</button></div></div>`}).join("")}${rev.length>0?`<div class="section-hd" style="margin-top:1rem">Reviewed</div>${rev.slice(0,5).map(sub=>{const stu=DB.students.find(x=>x.id===sub.student);return `<div style="display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--n50);border:.5px solid var(--bd);border-radius:10px;margin-bottom:6px"><i class="ti ti-${sub.status==="approved"?"circle-check":"circle-x"}" style="font-size:18px;color:${sub.status==="approved"?"var(--suc)":"var(--dan)"}"></i><div style="flex:1;font-size:12px">${stu.name}</div><span class="pill ${sub.status==="approved"?"pill-gn":"pill-pk"}">${sub.status}</span></div>`}).join("")}`:""}`}
+function reviewSub(subId,action){const sub=DB.submissions.find(s=>s.id===subId);if(!sub)return;sub.status=action==="approve"?"approved":"rejected";const stu=DB.students.find(s=>s.id===sub.student);if(action==="approve"&&stu){stu.xp+=sub.xp;const key=sub.studentKey||(sub.isOther?"other_"+sub.taskId:sub.taskId);if(!stu.done.includes(key))stu.done.push(key);if(DB.pendingByStudent[stu.id])delete DB.pendingByStudent[stu.id][key];toast("Approved! XP awarded")}else{if(stu&&DB.pendingByStudent[stu.id])delete DB.pendingByStudent[stu.id][sub.studentKey||sub.taskId];toast("Rejected")}renderAdSub();renderAdO()}
+function renderAdR(){document.getElementById("ad-rules").innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:10px"><div class="section-hd" style="margin:0">Rules (${DB.rules.length})</div><button class="btn btn-pri btn-sm" onclick="toast('Add rule')"><i class="ti ti-plus"></i> Add</button></div>${DB.rules.map(r=>`<div class="card" style="margin-bottom:8px"><div style="font-size:13px;font-weight:500;margin-bottom:3px">${r.title}</div><div style="font-size:13px;color:var(--tx2);line-height:1.6">${r.body}</div></div>`).join("")}`}
+</script>
+</body>
+</html>
